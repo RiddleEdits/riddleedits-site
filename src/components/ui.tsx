@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Play } from 'lucide-react';
 import { creator, thumb, type Video, compact } from '../data/content';
 import { Link } from '../router';
@@ -85,10 +85,29 @@ export function VideoThumb({
   /** Above-the-fold: load immediately with high priority. */
   priority?: boolean;
 }) {
+  const [playing, setPlaying] = useState(false);
+  // Picking another video (e.g. from the strip under the big player) shows its thumbnail again
+  useEffect(() => setPlaying(false), [video.id]);
+  void onOpen; // kept in the signature for existing callers; videos now play in place instead of in a popup
+
+  if (playing)
+    return (
+      <div className={`relative block w-full overflow-hidden bg-black aspect-video ${rounded} ${className}`}>
+        <iframe
+          src={`https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0&playsinline=1`}
+          title={video.title}
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+          className="absolute inset-0 h-full w-full border-0"
+        />
+      </div>
+    );
+
   return (
     <button
       type="button"
-      onClick={() => onOpen(video.id, video.title)}
+      onClick={() => setPlaying(true)}
       aria-label={`Play “${video.title}”`}
       className={`group relative block w-full overflow-hidden bg-slate-200 aspect-video ${rounded} ${className}`}
     >
