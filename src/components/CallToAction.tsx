@@ -10,7 +10,9 @@ const DETAILS = [
   { icon: CalendarDays, text: 'Pick any open slot that suits you' }
 ];
 
-const TOP = [...VIDEOS].sort((a, b) => b.views - a.views).slice(0, 8);
+// Mostly GTA, with two Roblox edits mixed in
+const WALL_IDS = ['rJdJbEmO-ko', 'Azr4fHfz0vY', '36uGaOO0BPY', 'j3OAPYuMq7s', 'ul-omdsGBMI', 'pb9SKHt8D0I', 'I7xN1RP9zKw', 'K4HkGRIG9kA'];
+const TOP = WALL_IDS.map((id) => VIDEOS.find((v) => v.id === id)!);
 // Three rows, each a different order so the same thumbnails don't line up
 const ROWS = [0, 3, 5, 2, 6, 1].map((shift) => [...TOP.slice(shift), ...TOP.slice(0, shift)]);
 
