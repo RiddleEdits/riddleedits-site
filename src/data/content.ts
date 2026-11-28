@@ -149,7 +149,7 @@ export const NICHES: Record<
     path: '/work/gta',
     headline: 'GTA video editing',
     intro: 'Challenges, survival and roleplay vids for Doodle Arkey Plays.',
-    formats: ['Challenges', '100 Days', 'Roleplay'],
+    formats: ['Challenges', 'Storyline', 'Roleplay'],
     faqs: [
       { q: 'What kind of GTA videos do you edit?', a: 'Long-form challenges, roleplay-style story videos and regular storyline videos, like the ones on this page for Doodle Arkey Plays.' },
       { q: 'How long does a video take?', a: '24 to 48 hours. Harder videos can take up to 72 hours.' },
