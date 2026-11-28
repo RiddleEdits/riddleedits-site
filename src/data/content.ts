@@ -98,10 +98,10 @@ export const NICHES: Record<
     intro: 'Challenges, survival and roleplay vids for Doodle Arkey Plays.',
     formats: ['Challenges', '100 Days', 'Roleplay'],
     faqs: [
-      { q: 'What kind of GTA videos do you edit?', a: 'Long-form challenges, 100 Days survival runs and roleplay-style story videos, like the ones on this page for Doodle Arkey Plays.' },
-      { q: 'How long does a video take?', a: 'Usually 48 to 72 hours for the first cut of a 15–20 minute video. Tell me your upload day and I’ll plan around it.' },
+      { q: 'What kind of GTA videos do you edit?', a: 'Long-form challenges, roleplay-style story videos and regular storyline videos, like the ones on this page for Doodle Arkey Plays.' },
+      { q: 'How long does a video take?', a: '24 to 48 hours. Harder videos can take up to 72 hours.' },
       { q: 'Can you match my existing style?', a: 'Yes. Send me two or three of your videos that you like and I’ll match the pacing, captions and sound.' },
-      { q: 'How does pricing work?', a: 'It depends on video length and how much raw footage there is. We’ll go through it on a call and I’ll quote you per video.' }
+      { q: 'How does pricing work?', a: 'It depends on video length and how much raw footage there is. We’ll go through it on a call and I’ll quote you per video. I only take on retainer clients.' }
     ]
   },
   roblox: {
@@ -112,9 +112,9 @@ export const NICHES: Record<
     formats: ['Rivals', 'Challenges', 'Tournaments'],
     faqs: [
       { q: 'Which Roblox games have you edited?', a: 'Rivals and Steal a Brainrot so far, for MiloBlox and Kwil. I can edit other games too.' },
-      { q: 'How long does a video take?', a: 'Usually 48 to 72 hours for the first cut. If you need it sooner for an update video, ask.' },
+      { q: 'How long does a video take?', a: '24 to 48 hours.' },
       { q: 'Can you match my existing style?', a: 'Yes. Send me two or three of your videos that you like and I’ll match the pacing, captions and sound.' },
-      { q: 'How does pricing work?', a: 'It depends on video length and how much raw footage there is. We’ll go through it on a call and I’ll quote you per video.' }
+      { q: 'How does pricing work?', a: 'It depends on video length and how much raw footage there is. We’ll go through it on a call and I’ll quote you per video. I only take on retainer clients.' }
     ]
   }
 };
