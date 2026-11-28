@@ -93,15 +93,30 @@ export function VideoThumb({
       className={`group relative block w-full overflow-hidden bg-slate-200 aspect-video ${rounded} ${className}`}
     >
       <img
-        src={thumb(video.id)}
+        src={thumb(video.id, 'max')}
+        onLoad={(e) => {
+          // YouTube serves a 120px placeholder when a video has no HD thumbnail: fall back to the standard one
+          const img = e.currentTarget;
+          if (img.naturalWidth <= 120 && !img.dataset.fallback) {
+            img.dataset.fallback = '1';
+            img.src = thumb(video.id);
+          }
+        }}
+        onError={(e) => {
+          const img = e.currentTarget;
+          if (!img.dataset.fallback) {
+            img.dataset.fallback = '1';
+            img.src = thumb(video.id);
+          }
+        }}
         alt=""
         loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : 'auto'}
         className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
       />
       <span className="absolute inset-0 bg-slate-950/0 transition-colors duration-200 group-hover:bg-slate-950/15" />
-      <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 shadow-lg transition-transform duration-200 ease-out group-hover:scale-110 group-active:scale-95">
-        <Play className="ml-0.5 h-5 w-5 fill-[#0066ff] text-[#0066ff]" />
+      <span className="play-glass absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full">
+        <Play aria-hidden="true" className="relative ml-0.5 h-5 w-5 fill-white text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)]" />
       </span>
       {showViews && (
         <span className="absolute left-2.5 top-2.5 rounded-md bg-slate-950/75 px-1.5 py-0.5 text-[11.5px] font-semibold text-white">{compact(video.views)} views</span>

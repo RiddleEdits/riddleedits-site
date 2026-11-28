@@ -18,7 +18,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 border-b border-white/[0.08] pb-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.2fr] lg:gap-8">
           <div className="space-y-4">
             <Link href="/" aria-label="RiddleEdits home" className="flex items-center gap-2">
-              <PlayMark />
+              <PlayMark round />
               <span translate="no" className="text-[17px] font-bold tracking-tight text-white">
                 RiddleEdits
               </span>

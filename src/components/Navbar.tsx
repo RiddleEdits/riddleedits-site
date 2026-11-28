@@ -8,7 +8,7 @@ const TAB = 'relative rounded-full px-3.5 py-1.5 transition-colors duration-200'
 const tabCls = (active: boolean) => `${TAB} ${active ? 'glass-tab font-semibold text-[#0066ff]' : 'text-slate-800 hover:bg-white/40 hover:text-[#0066ff]'}`;
 
 /** Personal logo (riddle.exe avatar) in a rounded square. */
-export function LogoMark({ size = 28, className = '' }: { size?: number; className?: string }) {
+export function LogoMark({ size = 28, className = '', round = false }: { size?: number; className?: string; round?: boolean }) {
   return (
     <img
       src={asset('logo.webp')}
@@ -18,7 +18,7 @@ export function LogoMark({ size = 28, className = '' }: { size?: number; classNa
       height={size}
       decoding="async"
       className={`shrink-0 object-cover shadow-[0_2px_8px_rgba(0,102,255,0.25)] ring-1 ring-black/10 ${className}`}
-      style={{ width: size, height: size, borderRadius: size * 0.3 }}
+      style={{ width: size, height: size, borderRadius: round ? '50%' : size * 0.3 }}
     />
   );
 }
@@ -86,7 +86,7 @@ export function Navbar({ path }: { path: string }) {
 
       <Link href="/" aria-label="RiddleEdits home" className="group relative z-10 flex items-center gap-2.5">
         <span className="transition-transform duration-200 group-hover:scale-105">
-          <LogoMark />
+          <LogoMark round />
         </span>
         <span translate="no" className="text-[17px] font-bold tracking-tight text-slate-950">
           RiddleEdits
@@ -109,12 +109,12 @@ export function Navbar({ path }: { path: string }) {
           </button>
 
           <div
-            className={`absolute left-1/2 top-full z-50 -translate-x-1/2 origin-top pt-2.5 transition-[opacity,scale,visibility] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
-              workOpen ? 'visible scale-100 opacity-100' : 'invisible scale-[0.96] opacity-0'
+            className={`absolute left-1/2 top-full z-50 -translate-x-1/2 origin-top pt-2.5 transition-[opacity,scale,translate,visibility,filter] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              workOpen ? 'visible translate-y-0 scale-100 opacity-100 blur-0 duration-[380ms]' : 'invisible -translate-y-2 scale-[0.97] opacity-0 blur-[2px] duration-200'
             }`}
           >
             <div className="glass-bar grid w-[540px] grid-cols-2 gap-2.5 rounded-[24px] p-2.5">
-              {(Object.keys(NICHES) as Niche[]).map((key) => {
+              {(Object.keys(NICHES) as Niche[]).map((key, i) => {
                 const n = NICHES[key];
                 const vids = videosFor(key);
                 const ids = [...new Set(vids.map((v) => v.creatorId))];
@@ -122,7 +122,10 @@ export function Navbar({ path }: { path: string }) {
                   <Link
                     key={key}
                     href={n.path}
-                    className="group flex flex-col overflow-hidden rounded-[16px] border border-black/[0.06] bg-white/70 shadow-sm transition-colors duration-200 hover:border-blue-300 hover:bg-blue-50/60"
+                    className={`group flex flex-col overflow-hidden rounded-[16px] border border-black/[0.06] bg-white/70 shadow-sm transition-[opacity,translate,border-color,background-color] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-blue-300 hover:bg-blue-50/60 ${
+                      workOpen ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
+                    }`}
+                    style={{ transitionDelay: workOpen ? `${80 + i * 70}ms` : '0ms' }}
                   >
                     <span className="relative block aspect-video overflow-hidden bg-slate-900">
                       <img src={thumb(vids[0].id)} alt="" className="h-full w-full object-cover opacity-90 transition-[scale,opacity] duration-300 ease-out group-hover:scale-[1.04] group-hover:opacity-100" />

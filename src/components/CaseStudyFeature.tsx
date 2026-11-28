@@ -34,7 +34,7 @@ export function CaseStudyFeature() {
                 {study.months.map((m) => (
                   <div key={m.label} className="flex flex-col-reverse gap-1">
                     <dt className="text-[12.5px] text-slate-500">{m.label}</dt>
-                    <dd className="text-[22px] font-semibold leading-tight tracking-tight text-slate-950 tabular-nums">{m.value}</dd>
+                    <dd className="text-[22px] font-semibold leading-tight tracking-tight text-emerald-600 tabular-nums">{m.value}</dd>
                   </div>
                 ))}
               </dl>
