@@ -59,6 +59,7 @@ export function Avatar({ id, size = 28, className = '', lazy = true }: { id: str
     <img
       src={c.avatar}
       alt={c.name}
+      referrerPolicy="no-referrer"
       width={size}
       height={size}
       loading={lazy ? 'lazy' : 'eager'}

@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { NICHES, compact, compactLikes, creator, thumb, videosFor, type Niche } from '../data/content';
+import { NICHES, compact, compactLikes, creator, thumb, homeVideos, type Niche } from '../data/content';
 import { useModals } from '../router';
 import { Avatar, Button, Container, SectionHeading, VideoThumb } from './ui';
 
 function NicheCard({ niche, flip }: { niche: Niche; flip?: boolean }) {
   const { openVideo } = useModals();
   const n = NICHES[niche];
-  const videos = videosFor(niche);
+  const videos = homeVideos(niche);
   const [index, setIndex] = useState(0);
   const video = videos[index];
   const c = creator(video.creatorId);

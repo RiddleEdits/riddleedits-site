@@ -6,7 +6,7 @@ import { Avatar, Button, Container, Eyebrow, SectionHeading, VideoCard, VideoThu
 export function NichePage({ niche }: { niche: Niche }) {
   const { openVideo, openBookCall } = useModals();
   const n = NICHES[niche];
-  const videos = [...videosFor(niche)].sort((a, b) => b.views - a.views);
+  const videos = videosFor(niche);
   const [featured, ...rest] = videos;
   const creatorIds = [...new Set(videos.map((v) => v.creatorId))];
   const total = videos.reduce((s, v) => s + v.views, 0);

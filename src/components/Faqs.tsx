@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
-import { NICHES, videosFor, type Niche } from '../data/content';
+import { NICHES, homeVideos, type Niche } from '../data/content';
 import { useModals } from '../router';
 import { Avatar, Button, Container } from './ui';
 
@@ -46,7 +46,7 @@ export function Faqs() {
           <p className="mt-3 text-[15.5px] leading-relaxed text-slate-600">Pick your niche. If your question isn’t here, ask me on a call.</p>
           <div className="mt-6 flex flex-col gap-2" role="group" aria-label="Show FAQs for">
             {(Object.keys(NICHES) as Niche[]).map((key) => {
-              const ids = [...new Set(videosFor(key).map((v) => v.creatorId))];
+              const ids = [...new Set(homeVideos(key).map((v) => v.creatorId))];
               const on = niche === key;
               return (
                 <button

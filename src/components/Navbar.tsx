@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Link, useModals } from '../router';
-import { NICHES, asset, creator, thumb, videosFor, type Niche } from '../data/content';
+import { NICHES, asset, creator, thumb, homeVideos, type Niche } from '../data/content';
 import { Avatar, Button } from './ui';
 
 const TAB = 'relative rounded-full px-3.5 py-1.5 transition-colors duration-200';
@@ -116,7 +116,7 @@ export function Navbar({ path }: { path: string }) {
             <div className="glass-bar grid w-[540px] grid-cols-2 gap-2.5 rounded-[24px] p-2.5">
               {(Object.keys(NICHES) as Niche[]).map((key, i) => {
                 const n = NICHES[key];
-                const vids = videosFor(key);
+                const vids = homeVideos(key);
                 const ids = [...new Set(vids.map((v) => v.creatorId))];
                 return (
                   <Link

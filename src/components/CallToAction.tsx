@@ -10,7 +10,7 @@ const DETAILS = [
   { icon: CalendarDays, text: 'Pick any open slot that suits you' }
 ];
 
-const TOP = [...VIDEOS].sort((a, b) => b.views - a.views);
+const TOP = [...VIDEOS].sort((a, b) => b.views - a.views).slice(0, 8);
 // Three rows, each a different order so the same thumbnails don't line up
 const ROWS = [0, 3, 5, 2, 6, 1].map((shift) => [...TOP.slice(shift), ...TOP.slice(0, shift)]);
 
