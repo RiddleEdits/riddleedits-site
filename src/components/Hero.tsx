@@ -53,7 +53,7 @@ export function Hero() {
                   <Avatar key={c.id} id={c.id} size={30} lazy={false} className="border-2 border-white ring-1 ring-slate-900/10" />
                 ))}
               </div>
-              <p className="text-[14px] font-semibold text-slate-900">Trusted by 15+ creators</p>
+              <p className="text-[14px] font-semibold text-slate-900">Trusted by 20+ creators</p>
             </div>
           </div>
 
