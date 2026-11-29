@@ -49,11 +49,38 @@ export function NichePage({ niche }: { niche: Niche }) {
       <section className="py-24">
         <Container>
           <SectionHeading eyebrow="Work" title={`More ${n.name} videos I’ve edited`} />
-          <div className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {rest.map((v) => (
-              <VideoCard key={v.id} video={v} onOpen={openVideo} />
-            ))}
-          </div>
+          {creatorIds.length === 1 ? (
+            <div className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {rest.map((v) => (
+                <VideoCard key={v.id} video={v} onOpen={openVideo} />
+              ))}
+            </div>
+          ) : (
+            // Several clients: one block per creator, in the order they appear in content.ts
+            creatorIds.map((id) => {
+              const c = creator(id);
+              const vids = rest.filter((v) => v.creatorId === id);
+              if (!vids.length) return null;
+              return (
+                <div key={id} className="mt-12 first:mt-10">
+                  <a href={c.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3">
+                    <Avatar id={id} size={40} className="ring-0" />
+                    <span>
+                      <span className="block text-[17px] font-semibold tracking-[-0.01em] text-slate-950">{c.name}</span>
+                      <span className="block text-[13px] text-slate-500">
+                        {c.subs} subscribers · {vids.length} {vids.length === 1 ? 'video' : 'videos'}
+                      </span>
+                    </span>
+                  </a>
+                  <div className="mt-5 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+                    {vids.map((v) => (
+                      <VideoCard key={v.id} video={v} onOpen={openVideo} />
+                    ))}
+                  </div>
+                </div>
+              );
+            })
+          )}
         </Container>
       </section>
 

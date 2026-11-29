@@ -10,7 +10,7 @@ export function Stats() {
     { icon: Users, value: STATS[2].value, label: STATS[2].label }
   ];
   return (
-    <section aria-label="Numbers" className="relative pb-24 lg:pb-32">
+    <section aria-label="Numbers" className="relative overflow-x-clip pb-24 lg:pb-32">
       <Container className="relative">
         {/* Soft blue glows give the frosted glass something to blur */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">

@@ -157,7 +157,7 @@ export function VideoCard({ video, onOpen }: { video: Video; onOpen: (id: string
         <div className="min-w-0">
           <h3 className="text-[15px] font-semibold leading-snug text-slate-900">{video.title}</h3>
           <p className="mt-0.5 text-[13px] text-slate-500">
-            {c.name} · {compact(video.views)} views
+            {c.name} · {video.published}
           </p>
         </div>
       </div>
