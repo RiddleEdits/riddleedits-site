@@ -142,12 +142,13 @@ export const STATS = [
 
 export const NICHES: Record<
   Niche,
-  { name: string; path: string; headline: string; intro: string; formats: string[]; faqs: { q: string; a: string }[] }
+  { name: string; path: string; headline: string; intro: string; description: string; formats: string[]; faqs: { q: string; a: string }[] }
 > = {
   gta: {
     name: 'GTA',
     path: '/work/gta',
     headline: 'GTA video editing',
+    description: 'Long-form GTA 5 video editing: challenges, storyline and roleplay videos. See 24 edits for Doodle Arkey Plays and book a call.',
     intro: 'Challenges, survival and roleplay vids for Doodle Arkey Plays.',
     formats: ['Challenges', 'Storyline', 'Roleplay'],
     faqs: [
@@ -161,7 +162,8 @@ export const NICHES: Record<
     name: 'Roblox',
     path: '/work/roblox',
     headline: 'Roblox video editing',
-    intro: 'Rivals and Steal a Brainrot for MiloBlox and Kwil.',
+    description: 'Long-form Roblox video editing for Rivals, Steal a Brainrot and more. See edits for MiloBlox, KTG Gaming, Mia, Kwil and BeckBlox.',
+    intro: 'Rivals, Steal a Brainrot and more for MiloBlox, KTG Gaming, Mia and Kwil.',
     formats: ['Rivals', 'Challenges', 'Tournaments'],
     faqs: [
       { q: 'Which Roblox games have you edited?', a: 'Rivals, Steal a Brainrot and more, for MiloBlox, KTG Gaming, Mia and Kwil. I can edit other games too.' },
