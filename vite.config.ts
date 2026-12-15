@@ -2,9 +2,8 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
+// BASE_PATH is set by the deploy workflow (for example /riddleedits-site/ on GitHub Pages)
 export default defineConfig({
-  // GitHub Pages serves the site from /<repo-name>/; the deploy workflow sets BASE_PATH.
-  // Locally and on a custom domain it stays "/".
   base: process.env.BASE_PATH || '/',
   plugins: [react(), tailwindcss()]
 });

@@ -3,21 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RiddleEdits · Video editor for GTA and Roblox creators</title>
-    <meta name="description" content="Long-form YouTube editing for GTA and Roblox creators. I turn hours of gameplay into 20 minutes nobody skips." />
-    <meta property="og:title" content="RiddleEdits · Video editor for GTA and Roblox creators" />
-    <meta property="og:description" content="Long-form YouTube editing for GTA and Roblox creators. I turn hours of gameplay into 20 minutes nobody skips." />
+    <title>RiddleEdits — Video Editor</title>
+    <meta name="description" content="Video editor for GTA and Roblox YouTube creators. 50M+ views on videos I've edited for RageElixir, BeckBlox, MiloBlox and more." />
+    <meta name="theme-color" content="#0b0b0b" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="RiddleEdits" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:title" content="RiddleEdits — Video Editor" />
+    <meta property="og:description" content="50M+ views on videos I've edited. For GTA and Roblox creators who want to stand out." />
     <meta property="og:image" content="https://riddleedits.github.io/riddleedits-site/og-logo.jpg" />
-    <meta name="theme-color" content="#09090b" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="preconnect" href="https://i.ytimg.com" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RiddleEdits — Video Editor" />
+    <meta name="twitter:description" content="50M+ views on videos I've edited. For GTA and Roblox creators who want to stand out." />
+    <meta name="twitter:image" content="https://riddleedits.github.io/riddleedits-site/og-logo.jpg" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/montserrat-latin-wght-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-tight-latin-wght-normal.woff2" crossorigin />
+    <link rel="icon" type="image/jpeg" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://img.youtube.com" />
+    <link rel="preconnect" href="https://www.youtube-nocookie.com" />
+    <link rel="dns-prefetch" href="https://i.ytimg.com" />
+    <link rel="dns-prefetch" href="https://www.google.com" />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        function f() {
+          var w = innerWidth,
+            z = Math.min(w / 1440, innerHeight / 900);
+          if (w >= 1800 && z > 1.12) {
+            d.classList.add('uw');
+            d.style.setProperty('--uz', Math.min(z, 2.2).toFixed(3));
+          } else {
+            d.classList.remove('uw');
+          }
+        }
+        f();
+        addEventListener('resize', f);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
