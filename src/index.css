@@ -99,12 +99,11 @@ a.btn-glow[data-cta]:hover,a.btn-glow[data-cta]:focus-visible{
 a.btn-glow[data-cta] .vf,.gl-clone .vf{display:none!important}
 a.btn-glow[data-cta] .cta-label,a.btn-glow[data-cta] svg,.gl-clone .cta-label,.gl-clone svg{color:#fff!important;position:relative;z-index:2}
 
-/* Hero headline: one line, smaller, light + bold contrast */
-html body .hero-sec .hero-stage h1{font-size:clamp(30px,4.8vw,72px)!important;white-space:nowrap;letter-spacing:-.02em!important}
-html body .hero-sec h1 .hero-word:not(.hero-accent){font-weight:300!important;color:rgba(243,243,243,.7)!important}
-html body .hero-sec h1 .hero-accent{font-weight:700!important;color:#fff!important}
-html body .hero-sec .hero-stage .hero-sub{font-size:15px!important}
-@media(max-width:600px){html body .hero-sec .hero-stage h1{font-size:clamp(22px,7.4vw,40px)!important}html body .hero-sec .hero-stage .hero-sub{font-size:13.5px!important}}
+/* Hero headline: one line, both words the same bold white */
+html body .hero-sec .hero-stage h1{font-size:clamp(36px,6vw,92px)!important;white-space:nowrap;letter-spacing:-.02em!important;width:100vw;margin-left:calc(50% - 50vw)!important;margin-right:0!important;text-align:center}
+html body .hero-sec h1 .hero-word,html body .hero-sec h1 .hero-accent{font-weight:700!important;color:#fff!important}
+html body .hero-sec .hero-stage .hero-sub{font-size:19px!important;color:rgba(243,243,243,.75)!important}
+@media(max-width:600px){html body .hero-sec .hero-stage h1{font-size:clamp(26px,9.6vw,48px)!important}html body .hero-sec .hero-stage .hero-sub{font-size:16px!important}}
 
 /* No pattern behind the testimonials */
 #testimonials .tile-floor{display:none!important}
