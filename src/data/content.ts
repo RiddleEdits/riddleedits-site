@@ -165,7 +165,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
 
 export const FOOTER_CONTENT = {
   heading: {
-    line1: "Let's make",
-    line2: 'it work.',
+    line1: 'Ready to',
+    line2: 'level up?',
   },
 };
