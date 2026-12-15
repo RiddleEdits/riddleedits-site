@@ -148,28 +148,29 @@ function TestimonialCard({
 }) {
   return (
     <motion.div
-      className="testimonial-card press metal-cell no-emoji"
-      data-tilt="5"
-      onMouseMove={handleTiltMove}
-      onMouseLeave={handleTiltLeave}
+      className="tq-cell"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.8, ease: TILE_EASE, delay: index * 0.08 }}
     >
-      <div className="press-face metal-card testimonial-tile">
-        <div className="press-light" aria-hidden="true" />
-        <AuthorHeader t={testimonial} />
-        <p className="mt-5 text-lg md:text-xl font-medium leading-snug text-white/90">
-          <span aria-hidden="true" className="text-white/35">
-            “
-          </span>
-          {testimonial.quote}
-          <span aria-hidden="true" className="text-white/35">
-            ”
-          </span>
-        </p>
-      </div>
+      <figure className="tq-card">
+        <img
+          src={testimonial.avatar}
+          referrerPolicy="no-referrer"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="tq-face"
+        />
+        <div className="tq-body">
+          <blockquote className="tq-quote">“{testimonial.quote}”</blockquote>
+          <figcaption className="tq-who">
+            <span className="tq-name">{testimonial.name}</span>
+            {testimonial.subs && <span className="tq-subs"> · {testimonial.subs} subscribers</span>}
+          </figcaption>
+        </div>
+      </figure>
     </motion.div>
   );
 }

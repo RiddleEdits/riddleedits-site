@@ -1,85 +1,59 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * A small dot that sits on the pointer and a ring that trails it.
- * Over links and buttons the ring grows and fills with blue; pressing squeezes it.
- * Only on mouse/trackpad screens. Over YouTube players the normal cursor comes back.
+ * A clean arrow cursor used across the whole page. It sits exactly on the pointer (no lag),
+ * grows a touch over links and buttons, and squeezes when pressed.
+ * Mouse/trackpad only. Inside YouTube players the system cursor takes over.
  */
 export function CustomCursor() {
-  const dotRef = useRef<HTMLDivElement>(null);
-  const ringRef = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const dot = dotRef.current;
-    const ring = ringRef.current;
-    if (!dot || !ring || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const el = ref.current;
+    if (!el || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     const root = document.documentElement;
     root.classList.add('cc-on');
 
-    const target = { x: -100, y: -100 };
-    const pos = { x: -100, y: -100 };
-    let raf = 0;
-    let shown = false;
-
-    const tick = () => {
-      const k = reduced ? 1 : 0.2;
-      pos.x += (target.x - pos.x) * k;
-      pos.y += (target.y - pos.y) * k;
-      ring.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
-      raf = Math.abs(target.x - pos.x) + Math.abs(target.y - pos.y) > 0.1 ? requestAnimationFrame(tick) : 0;
-    };
-
-    const show = (on: boolean) => {
-      if (on === shown) return;
-      shown = on;
-      root.classList.toggle('cc-shown', on);
-    };
-
     const move = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
-      target.x = e.clientX;
-      target.y = e.clientY;
-      if (!shown) {
-        pos.x = target.x;
-        pos.y = target.y;
-      }
-      dot.style.transform = `translate3d(${target.x}px, ${target.y}px, 0)`;
-      show(true);
-      const hit = (e.target as Element | null)?.closest?.('a, button, [role="button"], [role="tab"], summary, input, textarea, select');
+      el.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+      root.classList.add('cc-shown');
+      const hit = (e.target as Element | null)?.closest?.(
+        'a, button, [role="button"], [role="tab"], summary, input, textarea, select, label'
+      );
       root.classList.toggle('cc-hover', Boolean(hit));
-      if (!raf) raf = requestAnimationFrame(tick);
     };
-
     const down = () => root.classList.add('cc-down');
     const up = () => root.classList.remove('cc-down');
-    const leave = () => show(false);
+    const hide = () => root.classList.remove('cc-shown');
 
     window.addEventListener('pointermove', move, { passive: true });
     window.addEventListener('pointerdown', down);
     window.addEventListener('pointerup', up);
-    document.addEventListener('mouseleave', leave);
-    window.addEventListener('blur', leave);
-
+    document.addEventListener('mouseleave', hide);
+    window.addEventListener('blur', hide);
     return () => {
-      cancelAnimationFrame(raf);
       root.classList.remove('cc-on', 'cc-shown', 'cc-hover', 'cc-down');
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerdown', down);
       window.removeEventListener('pointerup', up);
-      document.removeEventListener('mouseleave', leave);
-      window.removeEventListener('blur', leave);
+      document.removeEventListener('mouseleave', hide);
+      window.removeEventListener('blur', hide);
     };
   }, []);
 
   return (
     <div className="cc-root" aria-hidden="true">
-      <div ref={ringRef} className="cc-ring">
-        <span />
-      </div>
-      <div ref={dotRef} className="cc-dot">
-        <span />
+      <div ref={ref} className="cc-arrow">
+        <svg width="22" height="26" viewBox="0 0 22 26">
+          <path
+            d="M2 1.6 L2 21.4 L7.3 16.6 L10.6 24.2 L14.1 22.7 L10.8 15.2 L17.9 15.2 Z"
+            fill="#fff"
+            stroke="#0b0b0b"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+        </svg>
       </div>
     </div>
   );
