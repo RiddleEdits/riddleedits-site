@@ -78,24 +78,33 @@ html.cc-down .cc-arrow svg{transform:scale(.88)}
 /* Section titles: plain white */
 h2 .hl-wrap,h2 .hl-blue{color:inherit!important;background:none!important}
 
-/* "Work with me": liquid glass (his glitch still runs on hover) */
+/* "Work with me": liquid glass, no blue. His RGB glitch still runs on hover. */
 .lm-canvas{display:none!important}
-a.btn-glow[data-cta]{
+a.btn-glow[data-cta],.cta-wrap .gl-layer .gl-clone.btn-glow{
   color:#fff!important;
   background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05))!important;
   border:1px solid rgba(255,255,255,.3)!important;
-  -webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);
   box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -12px 22px rgba(255,255,255,.05),0 14px 34px -14px rgba(0,0,0,.85)!important;
-  border-radius:999px!important;overflow:hidden!important;isolation:isolate;
+  border-radius:999px!important;
 }
-a.btn-glow[data-cta]::before{content:""!important;display:block!important;position:absolute;inset:0;z-index:0;border-radius:inherit!important;
-  background:radial-gradient(110px circle at var(--gx,50%) var(--gy,50%),rgba(34,102,255,.85),transparent 70%)!important;
-  opacity:0!important;transition:opacity .35s!important;animation:none!important}
-a.btn-glow[data-cta]:hover::before,a.btn-glow[data-cta]:focus-visible::before{opacity:1!important}
-a.btn-glow[data-cta]::after{content:""!important;display:block!important;position:absolute;left:12%;right:12%;top:1px;height:45%;border-radius:999px!important;z-index:0;
-  background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0))!important;pointer-events:none}
+a.btn-glow[data-cta]{-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);overflow:hidden!important;isolation:isolate}
+a.btn-glow[data-cta]::before{display:none!important}
+a.btn-glow[data-cta]::after,.cta-wrap .gl-layer .gl-clone.btn-glow::after{content:""!important;display:block!important;position:absolute;left:12%;right:12%;top:1px;height:45%;border-radius:999px!important;z-index:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0))!important;pointer-events:none;animation:none!important}
+.cta-wrap .gl-layer .gl-clone.btn-glow::before{display:none!important}
 a.btn-glow[data-cta]:hover,a.btn-glow[data-cta]:focus-visible{
-  border-color:rgba(140,175,255,.8)!important;
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 0 32px rgba(34,102,255,.5)!important}
-a.btn-glow[data-cta] .vf{display:none!important}
-a.btn-glow[data-cta] .cta-label,a.btn-glow[data-cta] svg{color:#fff!important;position:relative;z-index:2}
+  background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.08))!important;
+  border-color:rgba(255,255,255,.55)!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 26px rgba(255,255,255,.12)!important}
+a.btn-glow[data-cta] .vf,.gl-clone .vf{display:none!important}
+a.btn-glow[data-cta] .cta-label,a.btn-glow[data-cta] svg,.gl-clone .cta-label,.gl-clone svg{color:#fff!important;position:relative;z-index:2}
+
+/* Hero headline: one line, smaller, light + bold contrast */
+html body .hero-sec .hero-stage h1{font-size:clamp(30px,4.8vw,72px)!important;white-space:nowrap;letter-spacing:-.02em!important}
+html body .hero-sec h1 .hero-word:not(.hero-accent){font-weight:300!important;color:rgba(243,243,243,.7)!important}
+html body .hero-sec h1 .hero-accent{font-weight:700!important;color:#fff!important}
+html body .hero-sec .hero-stage .hero-sub{font-size:15px!important}
+@media(max-width:600px){html body .hero-sec .hero-stage h1{font-size:clamp(22px,7.4vw,40px)!important}html body .hero-sec .hero-stage .hero-sub{font-size:13.5px!important}}
+
+/* No pattern behind the testimonials */
+#testimonials .tile-floor{display:none!important}
