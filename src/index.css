@@ -116,3 +116,13 @@ h2 .hl-accent{text-transform:uppercase;color:#2266ff!important}
 
 /* No pattern behind the testimonials */
 #testimonials .tile-floor{display:none!important}
+
+
+/* Bolder type */
+html body .hero-sec h1 .hero-word{font-weight:800!important}
+html body .hero-sec .hero-stage .hero-sub{font-weight:600!important}
+#clients h2,#work h2,#testimonials h2,#more-videos h2{font-weight:800!important}
+
+/* Closing: "Ready to LEVEL UP?" */
+html body .footer-a-h{text-transform:none!important;font-weight:800!important}
+.footer-a-h .hl-accent{text-transform:uppercase;color:#2266ff!important}

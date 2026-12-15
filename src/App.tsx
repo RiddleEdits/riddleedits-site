@@ -29,7 +29,6 @@ export default function App() {
       <TestimonialsSection />
       <SectionDivider label="More videos" />
       <MoreVideosSection />
-      <SectionDivider label="Contact" />
       <Footer />
       <CustomCursor />
     </div>
