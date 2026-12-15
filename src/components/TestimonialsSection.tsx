@@ -200,7 +200,7 @@ export function TestimonialsSection() {
             transition={{ duration: 0.8 }}
           >
             <h2 className="font-bold text-4xl md:text-5xl text-secondary">
-              Hear from <CrayonHighlight>them</CrayonHighlight>
+              Hear it from the <CrayonHighlight>creators</CrayonHighlight>
             </h2>
           </motion.div>
 

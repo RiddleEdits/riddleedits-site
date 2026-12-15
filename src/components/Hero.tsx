@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { FEATURED_VIDEO, HERO_CONTENT, SHOWREEL_ID } from '../data/content';
+import { HERO_CONTENT, SHOWREEL_ID } from '../data/content';
 import { PERF_TIER } from '../utils/perf';
-import { MarkerHighlight } from './CrayonHighlight';
 import { CtaButton } from './CtaButton';
-import { FeaturedVideoCard } from './YouTubeEmbed';
 
 type ZoomStyle = CSSStyleDeclaration & { zoom: string };
 
@@ -135,11 +133,6 @@ export function Hero() {
               {idx < line1Words.length - 1 ? ' ' : ''}
             </span>
           ))}
-          {HERO_CONTENT.stat && (
-            <span className="stat-inline rise" style={{ animationDelay: '0.06s' }}>
-              <MarkerHighlight>{HERO_CONTENT.stat.value} Views</MarkerHighlight>
-            </span>
-          )}
           <br />
           <span className="inline-block">
             {line2Words.map((word, idx) => (
@@ -163,10 +156,6 @@ export function Hero() {
         >
           {HERO_CONTENT.subheadline}
         </p>
-
-        <div className="rise" style={{ animationDelay: '0.18s' }}>
-          <FeaturedVideoCard video={FEATURED_VIDEO} />
-        </div>
 
         <div ref={ctaRef} className="rise hero-cta" style={{ animationDelay: '0.24s' }}>
           <CtaButton />
