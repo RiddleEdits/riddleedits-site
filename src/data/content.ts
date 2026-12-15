@@ -33,6 +33,8 @@ export interface TestimonialVideo {
 }
 
 export interface TestimonialItem {
+  /** Colour of the card's left edge, picked from the channel picture */
+  accent?: string;
   name: string;
   video?: TestimonialVideo | null;
   quote: string;
@@ -67,7 +69,7 @@ export const HERO_CONTENT = {
     line1: 'Editing',
     line2: 'Intentionally.',
   },
-  subheadline: 'for creators who stand out.',
+  subheadline: 'Hire someone with your vision.',
   stat: {
     value: '50M+',
     label: "views on videos I've edited",
@@ -155,10 +157,10 @@ export const CLIENTS: ClientItem[] = [
 ];
 
 export const TESTIMONIALS: TestimonialItem[] = [
-  { name: 'RageElixir', quote: 'Bro genuinely cooked with this edit.', subs: '7.64M', avatar: AV.rageelixir },
-  { name: 'Mia', quote: 'Honestly one of the best editors I’ve worked with.', subs: '769K', avatar: AV.mia },
-  { name: 'SharkTactics', quote: 'Yo this looks so good bro, you actually cooked with this one.', subs: '362K', avatar: AV.sharktactics },
-  { name: 'Doodle Arkey Plays', quote: 'You did an insane job on this. Everything looks so clean.', subs: '120K', avatar: AV.doodle },
+  { name: 'RageElixir', quote: 'Bro genuinely cooked with this edit.', subs: '7.64M', avatar: AV.rageelixir, accent: '#feab3f' },
+  { name: 'Mia', quote: 'Honestly one of the best editors I’ve worked with.', subs: '769K', avatar: AV.mia, accent: '#dd5d17' },
+  { name: 'SharkTactics', quote: 'Yo this looks so good bro, you actually cooked with this one.', subs: '362K', avatar: AV.sharktactics, accent: '#5288b9' },
+  { name: 'Doodle Arkey Plays', quote: 'You did an insane job on this. Everything looks so clean.', subs: '120K', avatar: AV.doodle, accent: '#fad70a' },
 ];
 
 export const FOOTER_CONTENT = {
