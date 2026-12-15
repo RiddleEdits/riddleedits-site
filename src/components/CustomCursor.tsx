@@ -48,8 +48,8 @@ export function CustomCursor() {
         <svg width="22" height="26" viewBox="0 0 22 26">
           <path
             d="M2 1.6 L2 21.4 L7.3 16.6 L10.6 24.2 L14.1 22.7 L10.8 15.2 L17.9 15.2 Z"
-            fill="#fff"
-            stroke="#0b0b0b"
+            fill="#0b0b0b"
+            stroke="#fff"
             strokeWidth="1.6"
             strokeLinejoin="round"
           />
