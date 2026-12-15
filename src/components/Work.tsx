@@ -1,5 +1,6 @@
 import type React from 'react';
 import { SITE, VIDEOS, compact, creator, quoteFor } from '../data/content';
+import { Confetti, Tilt } from './fx';
 import { Avatar, Button, Reveal, SectionTitle, VideoThumb } from './ui';
 
 const video = (id: string) => VIDEOS.find((v) => v.id === id)!;
@@ -52,17 +53,19 @@ const card = 'rounded-[22px] border border-white/[0.09] bg-gradient-to-b from-[#
 
 export default function Work() {
   return (
-    <section id="work" className="relative px-4 pt-16 pb-24 sm:px-5">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-      <SectionTitle before="Videos I’ve" clip="edited" />
+    <section id="work" className="relative px-4 pt-20 pb-24 sm:px-5">
+            <SectionTitle before="Videos I’ve" clip="worked on" />
 
       <div className="mx-auto mt-12 flex max-w-[1000px] flex-col gap-4">
         {/* 1: video + the creator's message */}
         <Reveal className={`${card} grid items-center gap-4 md:grid-cols-2`}>
-          <VideoThumb video={video('hbrOQRLRL_E')} rounded="rounded-[16px]" />
-          <div className="px-3 pb-4 md:px-6 md:pb-0">
-            <Message creatorId="miloblox" />
-            <p className="mt-4 text-[13.5px] text-zinc-500">
+          <Tilt max={4}>
+            <VideoThumb video={video('hbrOQRLRL_E')} rounded="rounded-[16px]" />
+          </Tilt>
+          <div className="relative px-3 pb-4 md:px-6 md:py-10">
+            <Confetti />
+            <Message creatorId="miloblox" className="relative" />
+            <p className="relative mt-4 text-[13.5px] text-zinc-500">
               {compact(video('hbrOQRLRL_E').views)} views on “{video('hbrOQRLRL_E').title}”
             </p>
           </div>
@@ -75,13 +78,17 @@ export default function Work() {
             <Message creatorId="beckblox" className="mt-5" />
           </div>
           <div className="order-1 md:order-2">
+            <Tilt max={4}>
             <VideoThumb video={video('Z5IkrpwLtHU')} rounded="rounded-[16px]" />
+          </Tilt>
           </div>
         </Reveal>
 
         {/* 3: video + numbers */}
         <Reveal className={`${card} grid items-center gap-4 md:grid-cols-2`}>
-          <VideoThumb video={video('rJdJbEmO-ko')} rounded="rounded-[16px]" />
+          <Tilt max={4}>
+            <VideoThumb video={video('rJdJbEmO-ko')} rounded="rounded-[16px]" />
+          </Tilt>
           <div className="px-4 pb-5 md:px-7 md:pb-0">
             <Stats id="rJdJbEmO-ko" badge="3.9X his subscribers" />
           </div>

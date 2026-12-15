@@ -1,7 +1,7 @@
 import { VIDEOS } from '../data/content';
 import { Reveal, SectionTitle, VideoThumb } from './ui';
 
-const IDS = ['Azr4fHfz0vY', 'wWHqjCgNnB0', 'brd95v_7SMs', '36uGaOO0BPY', 'j3OAPYuMq7s', 'I7xN1RP9zKw'];
+const IDS = ['Azr4fHfz0vY', 'wWHqjCgNnB0', 'cXDtGlm8qas', '36uGaOO0BPY', 'j3OAPYuMq7s', 'I7xN1RP9zKw'];
 
 export default function MoreWork() {
   return (
