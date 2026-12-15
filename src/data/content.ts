@@ -67,7 +67,7 @@ export const HERO_CONTENT = {
     line1: 'Editing',
     line2: 'Intentionally.',
   },
-  subheadline: 'for GTA & Roblox creators who want to stand out.',
+  subheadline: 'for creators who stand out.',
   stat: {
     value: '50M+',
     label: "views on videos I've edited",
@@ -164,6 +164,6 @@ export const TESTIMONIALS: TestimonialItem[] = [
 export const FOOTER_CONTENT = {
   heading: {
     line1: "Let's make",
-    line2: 'banger videos?',
+    line2: 'it work.',
   },
 };
