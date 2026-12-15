@@ -89,8 +89,9 @@ a.btn-glow[data-cta],.cta-wrap .gl-layer .gl-clone.btn-glow{
 }
 a.btn-glow[data-cta]{-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);overflow:hidden!important;isolation:isolate}
 a.btn-glow[data-cta]::before{display:none!important}
-a.btn-glow[data-cta]::after,.cta-wrap .gl-layer .gl-clone.btn-glow::after{content:""!important;display:block!important;position:absolute;left:12%;right:12%;top:1px;height:45%;border-radius:999px!important;z-index:0;
-  background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0))!important;pointer-events:none;animation:none!important}
+a.btn-glow[data-cta]::after,.cta-wrap .gl-layer .gl-clone.btn-glow::after{content:""!important;display:block!important;position:absolute;inset:0;border-radius:999px!important;z-index:0;
+  background:radial-gradient(120% 90% at 50% -30%,rgba(255,255,255,.22),rgba(255,255,255,0) 60%)!important;pointer-events:none;animation:none!important}
+a.btn-glow[data-cta] .cta-glint{display:none!important}
 .cta-wrap .gl-layer .gl-clone.btn-glow::before{display:none!important}
 a.btn-glow[data-cta]:hover,a.btn-glow[data-cta]:focus-visible{
   background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.08))!important;
@@ -99,11 +100,19 @@ a.btn-glow[data-cta]:hover,a.btn-glow[data-cta]:focus-visible{
 a.btn-glow[data-cta] .vf,.gl-clone .vf{display:none!important}
 a.btn-glow[data-cta] .cta-label,a.btn-glow[data-cta] svg,.gl-clone .cta-label,.gl-clone svg{color:#fff!important;position:relative;z-index:2}
 
-/* Hero headline: one line, both words the same bold white */
-html body .hero-sec .hero-stage h1{font-size:clamp(36px,6vw,92px)!important;white-space:nowrap;letter-spacing:-.02em!important;width:100vw;margin-left:calc(50% - 50vw)!important;margin-right:0!important;text-align:center}
-html body .hero-sec h1 .hero-word,html body .hero-sec h1 .hero-accent{font-weight:700!important;color:#fff!important}
-html body .hero-sec .hero-stage .hero-sub{font-size:19px!important;color:rgba(243,243,243,.75)!important}
-@media(max-width:600px){html body .hero-sec .hero-stage h1{font-size:clamp(26px,9.6vw,48px)!important}html body .hero-sec .hero-stage .hero-sub{font-size:16px!important}}
+/* Hero headline: title case, one line, "Intentionally." in brand blue */
+html body .hero-sec .hero-stage h1{font-size:clamp(38px,6.4vw,98px)!important;white-space:nowrap;letter-spacing:-.025em!important;width:100vw;margin-left:calc(50% - 50vw)!important;margin-right:0!important;text-align:center;text-transform:none!important}
+html body .hero-sec h1 .hero-word{font-weight:700!important;color:#fff!important}
+html body .hero-sec h1 .hero-word.hero-accent{color:#2266ff!important}
+html body .hero-sec .hero-stage .hero-sub{font-size:22px!important;color:rgba(243,243,243,.8)!important}
+@media(max-width:600px){html body .hero-sec .hero-stage h1{font-size:clamp(28px,10.4vw,52px)!important}html body .hero-sec .hero-stage .hero-sub{font-size:17px!important}}
+
+/* Section titles: sentence case, one key word in caps and brand blue */
+#clients h2,#work h2,#testimonials h2,#more-videos h2{text-transform:none!important}
+h2 .hl-accent{text-transform:uppercase;color:#2266ff!important}
+
+/* More videos: no corner lines */
+.mv-vf{display:none!important}
 
 /* No pattern behind the testimonials */
 #testimonials .tile-floor{display:none!important}
