@@ -52,34 +52,9 @@ export function MarkerHighlight({
   );
 }
 
+/** Section title words: plain text now, no highlight. */
 export function CrayonHighlight({ children }: { children: React.ReactNode }) {
-  const ref = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add('is-in');
-          io.disconnect();
-        }
-      },
-      { rootMargin: '0px 0px -12% 0px' },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  return (
-    <span ref={ref} className="hl-wrap">
-      <span className="hl-blue">{children}</span>
-      <svg className="crayon" viewBox="0 0 320 28" preserveAspectRatio="none" aria-hidden="true">
-        <path className="cr cr1" pathLength={1} d="M6 17 C 60 11, 120 13, 170 12 S 270 9, 314 13" />
-        <path className="cr cr2" pathLength={1} d="M18 21 C 80 16, 150 18, 210 16 S 290 15, 306 18" />
-      </svg>
-    </span>
-  );
+  return <span>{children}</span>;
 }
 
 export function CrayonFilterDefs() {

@@ -140,6 +140,12 @@ export function CtaButton({ className = '', small = false, variant = 'glow' }: C
               : 'px-8 py-4 text-sm rounded-full gap-3'
           } ${className}`}
           style={{ '--glow': glow, transformOrigin: '50% 50%' } as React.CSSProperties}
+          onMouseMove={(e) => {
+            const el = e.currentTarget;
+            const r = el.getBoundingClientRect();
+            el.style.setProperty('--gx', `${e.clientX - r.left}px`);
+            el.style.setProperty('--gy', `${e.clientY - r.top}px`);
+          }}
           onMouseEnter={handleEnter}
           onMouseLeave={handleLeave}
           onFocus={handleEnter}
