@@ -397,3 +397,17 @@ body {
     animation: none;
   }
 }
+
+/* Showreel behind the hero: cover the area and crop YouTube's edges */
+.reel-bg {
+  width: 177.78vh;
+  height: 56.25vw;
+  min-width: 100%;
+  min-height: 100%;
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+.tilt {
+  transition: transform 0.45s var(--ease-out);
+  will-change: transform;
+}
