@@ -73,7 +73,7 @@ export function Footer() {
           >
             <span aria-hidden="true">{line1}</span>
             <span aria-hidden="true">
-              <span>{line2}</span>
+              <span className="hl-accent">{line2}</span>
             </span>
           </h2>
           <CtaButton />
