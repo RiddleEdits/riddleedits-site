@@ -5,7 +5,7 @@
   --font-display: 'Inter Tight Variable', 'Inter', sans-serif;
   --color-brand: #2f7bff;
   --color-brand-2: #5aa2ff;
-  --color-ink: #09090b;
+  --color-ink: #0a0a0c;
   --color-panel: #121215;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -301,4 +301,99 @@
 }
 .fade-up {
   animation: fade-up 0.7s var(--ease-out) both;
+}
+
+/* Faint specks across the page */
+body {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.2px), radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1.2px);
+  background-size: 140px 140px, 90px 90px;
+  background-position: 0 0, 45px 60px;
+}
+
+/* Hero thumbnails drift slowly */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r));
+  }
+  50% {
+    transform: translateY(-14px) rotate(var(--r));
+  }
+}
+.float {
+  transform: rotate(var(--r));
+  animation: float 9s ease-in-out infinite;
+}
+
+/* Sticky notes */
+.note {
+  transform: rotate(var(--tilt));
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 18px 40px -12px rgba(0, 0, 0, 0.7),
+    0 4px 10px -4px rgba(0, 0, 0, 0.4);
+  transition: transform 0.5s var(--ease-out);
+}
+.note:hover {
+  transform: rotate(0deg) translateY(-4px) scale(1.02);
+}
+.note::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 26px;
+  height: 26px;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.12) 50%, rgba(255, 255, 255, 0.6) 50%);
+  border-top-left-radius: 6px;
+}
+.tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 92px;
+  height: 24px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(225, 225, 215, 0.55);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(2px);
+}
+
+/* Corner brackets around the video grid */
+.br {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-color: rgba(255, 255, 255, 0.55);
+  border-style: solid;
+}
+.br-tl {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 12px;
+}
+.br-tr {
+  top: 0;
+  right: 0;
+  border-width: 2px 2px 0 0;
+  border-top-right-radius: 12px;
+}
+.br-bl {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2px 2px;
+  border-bottom-left-radius: 12px;
+}
+.br-br {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float {
+    animation: none;
+  }
 }

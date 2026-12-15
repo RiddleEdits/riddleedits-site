@@ -1,5 +1,5 @@
+import Closing from './components/Closing';
 import Creators from './components/Creators';
-import { Faq, FinalCta } from './components/Closing';
 import Hero from './components/Hero';
 import MoreWork from './components/MoreWork';
 import Reviews from './components/Reviews';
@@ -16,9 +16,8 @@ export default function App() {
         <Work />
         <Reviews />
         <MoreWork />
-        <Faq />
       </main>
-      <FinalCta />
+      <Closing />
     </>
   );
 }
