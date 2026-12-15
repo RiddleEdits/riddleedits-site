@@ -52,9 +52,9 @@ export function MarkerHighlight({
   );
 }
 
-/** Section title words: plain text now, no highlight. */
+/** The one key word in a section title: all caps, in brand blue. */
 export function CrayonHighlight({ children }: { children: React.ReactNode }) {
-  return <span>{children}</span>;
+  return <span className="hl-accent">{children}</span>;
 }
 
 export function CrayonFilterDefs() {

@@ -154,7 +154,7 @@ function TestimonialCard({
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.8, ease: TILE_EASE, delay: index * 0.08 }}
     >
-      <figure className="tq-card">
+      <figure className="tq-card" style={testimonial.accent ? { borderLeftColor: testimonial.accent } : undefined}>
         <img
           src={testimonial.avatar}
           referrerPolicy="no-referrer"

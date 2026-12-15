@@ -119,7 +119,7 @@ export function ClientsSection() {
         transition={{ duration: 0.8 }}
       >
         <h2 className="font-bold text-4xl md:text-5xl text-secondary">
-          Worked with amazing <CrayonHighlight>creators like you</CrayonHighlight>
+          Worked with <CrayonHighlight>amazing</CrayonHighlight> creators like you
         </h2>
       </motion.div>
 

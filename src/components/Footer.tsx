@@ -73,7 +73,7 @@ export function Footer() {
           >
             <span aria-hidden="true">{line1}</span>
             <span aria-hidden="true">
-              <CrayonHighlight>{line2}</CrayonHighlight>
+              <span>{line2}</span>
             </span>
           </h2>
           <CtaButton />

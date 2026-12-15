@@ -287,7 +287,7 @@ export function WorkSection() {
           transition={{ duration: 0.8 }}
         >
           <h2 className="font-bold text-4xl md:text-5xl text-secondary">
-            Videos I&apos;ve <CrayonHighlight>worked on</CrayonHighlight>
+            Videos I&apos;ve <CrayonHighlight>worked</CrayonHighlight> on
           </h2>
         </motion.div>
 
