@@ -49,7 +49,8 @@ export function Hero() {
       const cs = getComputedStyle(sec);
       const availH = window.innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
       const availW = sec.clientWidth - 32;
-      const k = Math.min(availW / stage.offsetWidth, availH / stage.offsetHeight);
+      // Never scale the hero copy up, only down when the screen is too small
+      const k = Math.min(1, availW / stage.offsetWidth, availH / stage.offsetHeight);
       const zoomVal = k > 0 ? k : 1;
 
       stageStyle.zoom = String(zoomVal);
@@ -133,7 +134,7 @@ export function Hero() {
               {idx < line1Words.length - 1 ? ' ' : ''}
             </span>
           ))}
-          <br />
+          {' '}
           <span className="inline-block">
             {line2Words.map((word, idx) => (
               <span key={idx}>

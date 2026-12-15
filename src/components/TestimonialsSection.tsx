@@ -183,7 +183,7 @@ export function TestimonialsSection() {
 
   useEffect(() => {
     if (!sectionRef.current || !canvasRef.current) return;
-    return mountTileFloor(sectionRef.current, canvasRef.current);
+    return undefined;
   }, []);
 
   const textTestimonials = TESTIMONIALS.filter((t) => !t.video);
@@ -191,7 +191,6 @@ export function TestimonialsSection() {
   return (
     <MotionConfig reducedMotion="user">
       <section ref={sectionRef} id="testimonials" className="py-24 px-6 relative z-10 scroll-mt-24">
-        <canvas ref={canvasRef} className="tile-floor" aria-hidden="true" />
         <div className="page-w mx-auto">
           <motion.div
             ref={headRef}
