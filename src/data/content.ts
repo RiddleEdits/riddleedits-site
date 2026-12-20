@@ -136,8 +136,6 @@ export const FEATURED_CLIENT_NAMES = [
   'KTG Gaming',
   'Mia',
   'MiloBlox',
-  'Kwil',
-  'SharkTactics',
   'BeckBlox',
   'Doodle Arkey Plays',
 ];
