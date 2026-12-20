@@ -141,3 +141,19 @@ html body .outlier-tag::after{content:"";position:absolute;top:-30%;bottom:-30%;
   animation:tag-sheen 6s cubic-bezier(.37,0,.63,1) infinite}
 @keyframes tag-sheen{0%{transform:translateX(-130%) skewX(-18deg)}40%,100%{transform:translateX(210%) skewX(-18deg)}}
 @media(prefers-reduced-motion:reduce){html body .outlier-tag::after{animation:none}}
+
+/* Creators: compact glass rows (C5) */
+html body .cl-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1080px;margin:0 auto}
+html body .cl-row{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:18px!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.015));
+  border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html body .cl-row-ph{width:68px;height:68px;flex:none;border-radius:50%!important;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+html body .cl-row-ph img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%!important}
+html body .cl-row-meta{display:flex;flex-direction:column;gap:4px;min-width:0}
+html body .cl-row-name{color:#fff;font-weight:700;font-size:17px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .cl-row-subs{color:rgba(255,255,255,.55);font-size:14px;font-weight:500}
+html body .cl-row-subs b{color:#fff;font-weight:700}
+@media (max-width:900px){html body .cl-rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){html body .cl-rows{grid-template-columns:1fr;gap:10px}
+  html body .cl-row{padding:12px 14px}html body .cl-row-ph{width:56px;height:56px}}
