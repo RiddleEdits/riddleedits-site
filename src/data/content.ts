@@ -66,8 +66,8 @@ export const SHOWREEL_ID = '5EAMyKkARdA';
 export const HERO_CONTENT = {
   badge: '',
   headline: {
-    line1: 'Editing',
-    line2: 'Intentionally.',
+    line1: 'Built for',
+    line2: 'retention.',
   },
   subheadline: 'Hire someone with your vision.',
   stat: {
