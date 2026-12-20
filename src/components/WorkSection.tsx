@@ -198,7 +198,6 @@ function WorkRow({ video, index }: { video: ShowcaseVideo; index: number }) {
 
       {isFullProof ? (
         <div className="vs-info vs-proof">
-          <ConfettiCanvas />
           {(video.views || video.outlier) && (
             <div className="vs-proof-stat">
               {video.views && (
@@ -207,7 +206,7 @@ function WorkRow({ video, index }: { video: ShowcaseVideo; index: number }) {
                   <span className="vs-views-l">views</span>
                 </span>
               )}
-              {video.outlier && <span className="outlier-tag">{video.outlier} outlier</span>}
+              {video.outlier && <span className="outlier-tag">↗ {video.outlier.replace(/x$/i, '×')} outlier</span>}
             </div>
           )}
           {proofSources.length > 0 ? (
@@ -252,7 +251,7 @@ function WorkRow({ video, index }: { video: ShowcaseVideo; index: number }) {
                   <span className="vs-views-n">{video.views}</span>
                   <span className="vs-views-l">views</span>
                 </div>
-                {video.outlier && <span className="outlier-tag">{video.outlier} outlier</span>}
+                {video.outlier && <span className="outlier-tag">↗ {video.outlier.replace(/x$/i, '×')} outlier</span>}
               </div>
             )}
           </div>
