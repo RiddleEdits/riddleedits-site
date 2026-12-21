@@ -159,8 +159,8 @@ html body .cl-row-subs b{color:#fff;font-weight:700}
   html body .cl-row{padding:12px 14px}html body .cl-row-ph{width:56px;height:56px}}
 
 /* Work: clean rows (R1) */
-html body .wr-list{max-width:1120px;margin:12px auto 0;display:flex;flex-direction:column}
-html body .wr-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,4vw,56px);align-items:center;
+html body .wr-list{max-width:1180px!important;width:100%;margin:12px auto 0;display:flex;flex-direction:column}
+html body .wr-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(28px,4vw,56px);align-items:center;
   padding:clamp(26px,3vw,40px) 0;border-top:1px solid rgba(255,255,255,.09)}
 html body .wr-row:last-child{border-bottom:1px solid rgba(255,255,255,.09)}
 html body .wr-info{display:flex;flex-direction:column;gap:22px;min-width:0}
@@ -185,3 +185,5 @@ html body .wr-media .vs-thumb{position:absolute!important;inset:0!important;heig
   html body .wr-title{font-size:22px}html body .wr-pfp{width:46px;height:46px}html body .wr-chan-name{font-size:16px}html body .wr-quote-text{font-size:16px}
 }
 html body .wr-stats .outlier-tag{font-size:15px!important;padding:9px 16px!important}
+
+.hero-scroll{display:none!important}
