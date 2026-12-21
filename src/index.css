@@ -188,10 +188,3 @@ html body .wr-stats .outlier-tag{font-size:15px!important;padding:9px 16px!impor
 
 .hero-scroll{display:none!important}
 
-/* RGB glitch on the glass button (G1): bright copies so the colour split shows on glass */
-html body .cta-wrap .gl-layer{transform:translate(-50%,-50%) scale(1.05)}
-html body .cta-wrap .gl-layer .gl-clone.btn-glow,html body .cta-wrap .gl-layer .gl-clone.btn-nav{
-  background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.12))!important;
-  border:1px solid rgba(255,255,255,.55)!important;border-radius:999px!important;
-  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.38)!important}
-html body .cta-wrap .gl-layer .gl-clone::after{display:none!important}
