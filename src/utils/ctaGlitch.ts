@@ -3,7 +3,7 @@ const activeGlitches = new WeakMap<Element, { t: number }>();
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
 const GLITCH_CFG = {
-  intensity: 0.14,
+  intensity: 0.34,
   slices: 3,
   shift: 44,
   split: 10,
