@@ -36,7 +36,6 @@ export function Hero() {
   const subRef = useRef<HTMLParagraphElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const [scrollTop, setScrollTop] = useState<number | null>(null);
 
   useEffect(() => {
     const updateZoom = () => {
@@ -67,12 +66,6 @@ export function Hero() {
 
     const syncAll = () => {
       updateZoom();
-      const sec = sectionRef.current;
-      const cta = ctaRef.current;
-      if (!sec || !cta) return;
-      const secRect = sec.getBoundingClientRect();
-      const ctaRect = cta.getBoundingClientRect();
-      setScrollTop((ctaRect.bottom + secRect.bottom) / 2 - secRect.top);
     };
 
     const timer = window.setTimeout(syncAll, 2400);
@@ -163,33 +156,6 @@ export function Hero() {
         </div>
       </div>
 
-      <motion.div
-        className="hero-scroll"
-        style={scrollTop != null ? { top: scrollTop } : undefined}
-        aria-hidden="true"
-      >
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3, duration: 0.4 }}
-          className="scroll-group"
-        >
-          <div className="scroll-pill">
-            <motion.div
-              className="scroll-dot"
-              animate={{ y: [0, 14, 0], opacity: [1, 0.35, 1] }}
-              transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-            />
-          </div>
-          <motion.span
-            className="scroll-label"
-            animate={{ opacity: [0.55, 1, 0.55] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            Scroll down
-          </motion.span>
-        </motion.div>
-      </motion.div>
     </section>
   );
 }
