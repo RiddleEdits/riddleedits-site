@@ -7,10 +7,7 @@ import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { MoreVideosSection } from './components/MoreVideosSection';
 import { Navbar } from './components/Navbar';
-import { NumbersStrip } from './components/NumbersStrip';
-import { ProcessSection } from './components/ProcessSection';
 import { SectionDivider } from './components/SectionDivider';
-import { SiteTimeline } from './components/SiteTimeline';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { WorkSection } from './components/WorkSection';
 import { initCtaGlitch } from './utils/ctaGlitch';
@@ -27,8 +24,6 @@ export default function App() {
       <Hero />
       <SectionDivider label="Clients" />
       <ClientsSection />
-      <SectionDivider label="In numbers" />
-      <NumbersStrip />
       <SectionDivider label="Work" />
       <WorkSection />
       <SectionDivider label="The edit" />
@@ -37,10 +32,7 @@ export default function App() {
       <TestimonialsSection />
       <SectionDivider label="More videos" />
       <MoreVideosSection />
-      <SectionDivider label="How it works" />
-      <ProcessSection />
       <Footer />
-      <SiteTimeline />
       <CustomCursor />
     </div>
   );
