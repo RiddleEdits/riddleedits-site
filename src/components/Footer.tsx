@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import { FOOTER_CONTENT } from '../data/content';
-import { SOCIALS } from '../data/extras';
 import { CrayonHighlight } from './CrayonHighlight';
 import { CtaButton } from './CtaButton';
 
@@ -78,16 +77,6 @@ export function Footer() {
             </span>
           </h2>
           <CtaButton />
-        </div>
-        <div className="ft-row">
-          <span>© {new Date().getFullYear()} RiddleEdits</span>
-          <ul>
-            {SOCIALS.map((s) => (
-              <li key={s.name}>
-                <a href={s.href} {...(s.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{s.name}</a>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </footer>

@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion } from 'motion/react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { HERO_CONTENT, SHOWREEL_ID } from '../data/content';
 import { PERF_TIER } from '../utils/perf';
 import { CtaButton } from './CtaButton';
@@ -37,7 +36,8 @@ export function Hero() {
   const ctaRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  // before the first paint, so the copy never jumps now that it doesn't fade in
+  useLayoutEffect(() => {
     const updateZoom = () => {
       const sec = sectionRef.current;
       const stage = stageRef.current;
@@ -71,15 +71,11 @@ export function Hero() {
     const timer = window.setTimeout(syncAll, 2400);
     syncAll();
 
-    const ctaEl = ctaRef.current;
-    ctaEl?.addEventListener('animationend', syncAll);
-
     const ro = new ResizeObserver(syncAll);
     if (sectionRef.current) ro.observe(sectionRef.current);
     window.addEventListener('resize', syncAll);
 
     return () => {
-      ctaEl?.removeEventListener('animationend', syncAll);
       window.clearTimeout(timer);
       ro.disconnect();
       window.removeEventListener('resize', syncAll);
@@ -119,8 +115,7 @@ export function Hero() {
           {line1Words.map((word, idx) => (
             <span key={idx}>
               <span
-                className="hero-word rise inline-block"
-                style={{ animationDelay: `${idx * 0.03}s` }}
+                className="hero-word inline-block"
               >
                 {word}
               </span>
@@ -132,8 +127,7 @@ export function Hero() {
             {line2Words.map((word, idx) => (
               <span key={idx}>
                 <span
-                  className="hero-word hero-accent rise inline-block"
-                  style={{ animationDelay: `${0.08 + idx * 0.03}s` }}
+                  className="hero-word hero-accent inline-block"
                 >
                   {word}
                 </span>
@@ -145,13 +139,12 @@ export function Hero() {
 
         <p
           ref={subRef}
-          style={{ animationDelay: '0.14s' }}
-          className="rise hero-sub text-base md:text-lg text-secondary/55 max-w-md mx-auto font-normal"
+          className="hero-sub text-base md:text-lg text-secondary/55 max-w-md mx-auto font-normal"
         >
           {HERO_CONTENT.subheadline}
         </p>
 
-        <div ref={ctaRef} className="rise hero-cta" style={{ animationDelay: '0.24s' }}>
+        <div ref={ctaRef} className="hero-cta">
           <CtaButton />
         </div>
       </div>

@@ -1,8 +1,6 @@
 import { motion, MotionConfig, useScroll, useTransform } from 'motion/react';
 import { CtaButton } from './CtaButton';
 
-const NAV_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
 export function Navbar() {
   const { scrollY } = useScroll();
   const bgOpacity = useTransform(scrollY, [0, 24], [0, 1]);
@@ -10,11 +8,8 @@ export function Navbar() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <motion.nav
+      <nav
         className="topbar fixed top-0 left-0 right-0 z-50"
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.45, ease: NAV_EASE }}
       >
         <div className="topbar-inner glass-heavy w-full flex items-center relative">
           <motion.div
@@ -48,7 +43,7 @@ export function Navbar() {
             <CtaButton />
           </div>
         </div>
-      </motion.nav>
+      </nav>
     </MotionConfig>
   );
 }
