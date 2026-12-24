@@ -3,7 +3,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { animate, motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { CTA_CONFIG } from '../data/content';
-import { mountLiquidMetal } from '../utils/liquidMetal';
 import { PERF_TIER } from '../utils/perf';
 import { isReducedMotion, registerCta } from '../utils/proximity';
 
@@ -77,25 +76,12 @@ export function CtaButton({ className = '', small = false, variant = 'glow' }: C
       window.matchMedia('(hover: hover) and (pointer: fine)').matches && !isReducedMotion(),
     );
 
-    let disposeMetal: () => void = () => {};
-    const io =
-      PERF_TIER === 'static'
-        ? null
-        : new IntersectionObserver(
-            ([entry]) => {
-              if (entry.isIntersecting) {
-                disposeMetal = mountLiquidMetal(el);
-                io?.disconnect();
-              }
-            },
-            { rootMargin: '300px 0px' },
-          );
-    io?.observe(el);
+    // The glass style replaced the liquid metal canvas, so only its class is needed (no hidden WebGL)
+    if (PERF_TIER !== 'static') el.classList.add('lm-on');
 
     return () => {
       unregister();
-      io?.disconnect();
-      disposeMetal();
+      el.classList.remove('lm-on');
     };
   }, [proximityGlow]);
 
