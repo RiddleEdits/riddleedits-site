@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import type { Layers } from './story';
 
 /**
  * The game clip in the edit demo, built from scratch: an original blocky kid, a falling bridge,
@@ -14,9 +13,8 @@ export interface FrameInput {
   /** Which clip is on screen, and how far into it we are */
   clip: string;
   local: number;
-  layers: Layers;
-  /** 0 to 1, eases in when the effects layer is switched on */
-  fx: number;
+  /** Raw recording, or the finished edit with cameras, effects and colour */
+  edited: boolean;
   /** Real clock, for lava and clouds */
   now: number;
 }
@@ -787,15 +785,16 @@ export function createEditScene(canvas: HTMLCanvasElement, quality: 'high' | 'lo
   const bump = (t: number, at: number, len: number) => (t >= at && t < at + len ? 1 - (t - at) / len : 0);
 
   return {
-    render({ src, clip, local, layers, fx, now }) {
+    render({ src, clip, local, edited, now }) {
+      const fx = edited ? 1 : 0;
       poseWorld(src, now);
       poseKid(src, now);
-      if (layers.zooms) shotCamera(clip, src, local);
+      if (edited) shotCamera(clip, src, local);
       else rawCamera(src);
 
       const hit = bump(src, JUMP.b, 0.34) ** 2 + bump(src, OPEN_AT, 0.45) ** 2 * 0.8;
       const live = clip === 'run' ? 0.12 : 0;
-      const shake = layers.zooms || fx > 0.5 ? hit * 0.34 + live * 0.16 : 0;
+      const shake = edited ? hit * 0.34 + live * 0.16 : 0;
       const n = src * 31;
       camera.position.copy(pos);
       camera.position.x += Math.sin(n * 1.9) * shake * 0.5;
@@ -812,7 +811,7 @@ export function createEditScene(canvas: HTMLCanvasElement, quality: 'high' | 'lo
       sky.position.copy(camera.position);
 
       const u = post.uniforms;
-      const punch = layers.zooms ? Math.max(0, 1 - shotAge / 0.2) : 0;
+      const punch = edited ? Math.max(0, 1 - shotAge / 0.2) : 0;
       const cut = Math.max(0, 1 - local / 0.13);
       u.blur.value = fx * (punch * 0.2 + hit * 0.12 + (clip === 'jump' && src > JUMP.a && src < JUMP.b ? 0.045 : 0));
       u.split.value = fx * (hit * 0.05 + punch * 0.022 + cut * 0.012);

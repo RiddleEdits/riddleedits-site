@@ -3,13 +3,17 @@
  * Cues are in source time and fire as the playhead passes them.
  */
 
-export type Cue = 'whoosh' | 'bigwhoosh' | 'hit' | 'step' | 'crack' | 'pop' | 'riser' | 'open' | 'coin' | 'kick' | 'hat' | 'clap';
+export type Cue = 'whoosh' | 'bigwhoosh' | 'hit' | 'step' | 'crack' | 'thud' | 'pop' | 'riser' | 'open' | 'coin' | 'kick' | 'hat' | 'clap';
 
 const steps = (a: number, b: number, gap: number) => {
   const out: number[] = [];
   for (let t = a; t < b; t += gap) out.push(t);
   return out;
 };
+
+/** Sounds the game itself makes. You hear these in the raw clip too. */
+const GAME: Cue[] = ['step', 'crack', 'thud', 'coin'];
+export const isGame = (cue: Cue) => GAME.includes(cue);
 
 export const CUES: { clip: string; t: number; cue: Cue }[] = [
   { clip: 'hook', t: 8.52, cue: 'bigwhoosh' },
@@ -18,9 +22,11 @@ export const CUES: { clip: string; t: number; cue: Cue }[] = [
   { clip: 'run', t: 3.8, cue: 'whoosh' },
   ...steps(7.62, 8.5, 0.17).map((t) => ({ clip: 'jump', t, cue: 'step' as Cue })),
   { clip: 'jump', t: 8.5, cue: 'bigwhoosh' },
+  { clip: 'jump', t: 9.6, cue: 'thud' },
   { clip: 'jump', t: 9.6, cue: 'hit' },
   ...steps(11.9, 12.8, 0.2).map((t) => ({ clip: 'chest', t, cue: 'step' as Cue })),
   { clip: 'chest', t: 12.0, cue: 'riser' },
+  { clip: 'chest', t: 13.05, cue: 'thud' },
   { clip: 'chest', t: 13.05, cue: 'open' },
   ...steps(13.25, 15, 0.13).map((t) => ({ clip: 'chest', t, cue: 'coin' as Cue })),
 ];
@@ -81,6 +87,18 @@ export function createSynth(): Synth | null {
     s.stop(t + attack + decay + 0.05);
   };
 
+  // a quiet wind and lava bed, so the raw clip sounds like a recording and not like silence
+  const bed = ac.createBufferSource();
+  const bedTone = ac.createBiquadFilter();
+  const bedGain = ac.createGain();
+  bed.buffer = noise;
+  bed.loop = true;
+  bedTone.type = 'lowpass';
+  bedTone.frequency.value = 420;
+  bedGain.gain.value = 0.34;
+  bed.connect(bedTone).connect(bedGain).connect(out);
+  bed.start();
+
   const SCALE = [1046.5, 1174.7, 1318.5, 1568, 1760, 2093];
 
   return {
@@ -94,8 +112,9 @@ export function createSynth(): Synth | null {
           tone('triangle', 82, 40, 0.5, 0.004, 0.3);
           hiss('lowpass', 2600, 120, 0.7, 0.5, 0.003, 0.24);
           break;
-        case 'step': hiss('bandpass', 900 + (n % 2) * 260, 420, 1.6, 0.13, 0.003, 0.05); break;
+        case 'step': hiss('bandpass', 900 + (n % 2) * 260, 420, 1.6, 0.2, 0.003, 0.05); break;
         case 'crack': hiss('highpass', 1900, 900, 0.8, 0.13, 0.002, 0.09); tone('triangle', 330 - (n % 5) * 24, 120, 0.12, 0.002, 0.1); break;
+        case 'thud': tone('sine', 110, 55, 0.3, 0.004, 0.14); hiss('lowpass', 900, 200, 0.7, 0.16, 0.003, 0.1); break;
         case 'pop': tone('sine', 420, 940, 0.24, 0.006, 0.07); break;
         case 'riser': hiss('bandpass', 300, 5200, 2.2, 0.24, 0.92, 0.1); tone('sawtooth', 110, 440, 0.05, 0.9, 0.1); break;
         case 'open':
